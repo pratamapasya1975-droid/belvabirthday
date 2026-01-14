@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Belva 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Nunito', sans-serif;
+    background: #fce4ec;
+}
+
+/* ================= FULLSCREEN CARD ================= */
+.card-container {
+    width: 100%;
+    height: 100dvh;
+    background: #fff0f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+@media (min-width: 768px) {
+    .card-container {
+        max-width: 600px;
+        max-height: 800px;
+        margin: auto;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+}
+
+/* ================= COVER ================= */
+.cover {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ffc1e3, #f8bbd0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: transform 1.4s ease, opacity 1.2s ease;
+}
+
+.cover.open {
+    transform: translateY(-110%) rotate(-4deg);
+    opacity: 0;
+}
+
+.cake {
+    font-size: 100px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.btn-open {
+    margin-top: 20px;
+    padding: 12px 32px;
+    font-size: 1.3rem;
+    font-family: 'Dancing Script', cursive;
+    background: white;
+    border: none;
+    border-radius: 50px;
+    color: #d81b60;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(216,27,96,.3);
+}
+
+/* ================= PAPER ================= */
+.paper-content {
+    width: 92%;
+    height: 92%;
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    overflow-y: auto;
+    opacity: 0;
+    transform-origin: top center;
+    transform: rotateX(-90deg) scale(0.9);
+    transition: none;
+    position: relative;
+}
+
+.paper-content.show {
+    animation: unfold 1.2s ease forwards;
+}
+
+@keyframes unfold {
+    to {
+        opacity: 1;
+        transform: rotateX(0) scale(1);
+    }
+}
+
+/* ================= TEXT ================= */
+.letter-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    line-height: 1.8;
+    color: #555;
+    text-align: center;
+    margin: 25px 10px;
+}
+
+.highlight {
+    color: #d81b60;
+    font-weight: bold;
+}
+
+/* ================= PHOTO POLAROID ================= */
+.photo-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.photo-frame {
+    width: clamp(110px, 26vw, 160px);
+    height: clamp(110px, 26vw, 160px);
+    object-fit: cover;
+    background: white;
+    padding: 6px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+    transition: transform .4s ease;
+}
+
+.photo-wrapper:first-child img {
+    transform: rotate(-8deg);
+}
+
+.photo-wrapper:last-child img {
+    transform: rotate(8deg);
+}
+
+.photo-frame:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+/* ================= EMOJI RAIN ================= */
+.emoji-rain {
+    position: absolute;
+    top: -5%;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card-container">
+
+<audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+    <div class="cake">🎂</div>
+    <button class="btn-open" onclick="openLetter()">COBA BUKAA </button>
+</div>
+
+<!-- CONTENT -->
+<div class="paper-content" id="paper">
+
+    <div class="photo-wrapper">
+        <img src="photo2.jpeg" class="photo-frame">
+        <div></div>
+    </div>
+
+    <p class="letter-text">
+        Happy birthday to my favorite person, <span class="highlight">Belva 🤍</span>,<br><br>
+        The only one who always makes my heart feel safe and happy.
+        May your dreams come true, even beautifully than you imagined.
+        You deserve anything and everything.<br><br>
+        I hope you know that you are loved and worthy of so much love.
+        May this year bring you joy, strength and everything you’ve been praying for.<br><br>
+        Happy birthday 🤍 ~ Fariz
+    </p>
+
+    <div class="photo-wrapper">
+        <div></div>
+        <img src="photo1.jpeg" class="photo-frame">
+    </div>
+
+</div>
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById('cover').classList.add('open');
+    document.getElementById('paper').classList.add('show');
+
+    const music = document.getElementById('bg-music');
+    music.volume = 0.6;
+    music.play().catch(()=>{});
+
+    startEmojiRain();
+}
+
+function startEmojiRain() {
+    const emojis = ["🤍","✨"];
+    setInterval(() => {
+        const e = document.createElement("div");
+        e.className = "emoji-rain";
+        e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+        e.style.left = Math.random()*100+"vw";
+        e.style.fontSize = Math.random()*10+16+"px";
+        e.style.animationDuration = Math.random()*3+3+"s";
+        document.body.appendChild(e);
+        setTimeout(()=>e.remove(),6000);
+    }, 250);
+}
+</script>
+
+</body>
+</html>
